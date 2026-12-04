@@ -467,7 +467,7 @@
         <text class="row" x="740" y="166" font-size="9.5">spent set hides in owned notes</text>
 
         <rect x="728" y="188" width="280" height="52" rx="8" fill="#141312" stroke="#2a231c"/>
-        <text class="row" x="740" y="208" fill="#e9b44c">settle(proof) · ≤256 ops / batch</text>
+        <text class="row" x="740" y="208" fill="#e9b44c">settle(publicValues, proof, memos) · ≤256 ops</text>
         <text class="row" x="740" y="228" font-size="9.5">SP1 verifier key immutable</text>
 
         <rect x="728" y="250" width="280" height="52" rx="8" fill="#141319" stroke="#2c2a38"/>
@@ -755,12 +755,12 @@ OP_ENDIF</pre>
 
       <div class="asset">
         <div class="sym" style="color:var(--btc)">cBTC</div>
-        <div class="one">Your bitcoin, private on Ethereum. A <code>T_CBTC_LOCK</code> on Bitcoin mints exactly
-          that much cBTC, once. The locker keeps the key; no custodian holds the BTC.</div>
+        <div class="one">Your bitcoin, private on Ethereum. A <code>T_CBTC_LOCK</code> on Bitcoin mints that much
+          cBTC less a fee, once. The locker keeps the key; no custodian holds the BTC.</div>
         <dl>
-          <dt>backing</dt><dd>1 : 1 BTC</dd>
+          <dt>backing</dt><dd>1 : 1 BTC, less the mint fee</dd>
           <dt>custodian</dt><dd>none</dd>
-          <dt>escrow</dt><dd>≥1.5× wstETH</dd>
+          <dt>escrow</dt><dd>1.5× wstETH today (governed, 1×–10×)</dd>
         </dl>
         <div class="addr"><a href="https://etherscan.io/address/0xdf1d99148bEb7a9AFf1d95C49B3d22b7ed90D696" target="_blank" rel="noopener">0xdf1d9914…b7ed90D696</a></div>
       </div>
@@ -770,8 +770,8 @@ OP_ENDIF</pre>
         <div class="one">A dollar borrowed against bitcoin. Lock cBTC and mint cUSD. The borrower is hidden;
           the position's amounts are public so they can be priced.</div>
         <dl>
-          <dt>mint at</dt><dd>150% coll.</dd>
-          <dt>liquidates</dt><dd>&lt;130%</dd>
+          <dt>mint at</dt><dd>150% coll. today (governed)</dd>
+          <dt>liquidates</dt><dd>&lt;130% today (governed)</dd>
           <dt>repay</dt><dd>any time</dd>
         </dl>
         <div class="addr"><a href="https://etherscan.io/address/0x23cACFFAc2674514A6d4F6cD420B4cc2aC921564" target="_blank" rel="noopener">0x23cACFFA…2aC921564</a></div>
@@ -822,7 +822,8 @@ OP_ENDIF</pre>
       <div class="g">
         <div class="h">Batch clear <span class="op">OP_SWAP</span></div>
         <p>Many hidden orders clear at one uniform price, so nobody in a batch can be sandwiched. The blind
-          variant hides sizes even from the prover.</p>
+          variant hides sizes even from the prover; it is built and enabled in the guest, but the relay has
+          no blind-batch coordinator yet, so batches still settle as ordinary swaps.</p>
       </div>
       <div class="g">
         <div class="h">Trade peer to peer <span class="op">OP_OTC</span></div>
@@ -848,8 +849,10 @@ OP_ENDIF</pre>
         fills over hidden amounts — so only the batcher building the proof sees them. The circuit's key comes
         from a public ceremony of over 5,000 contributions (README: <code>amm_swap_batch</code>, compiled into
         both guests for <code>T_SWAP_BATCH</code> on Bitcoin and <code>OP_SWAP_BLIND</code> in the pool), and the
-        same circuit clears the equivalent batch trade on Bitcoin.
-        <span class="src">whitepaper §6 · README “Ceremonies” · SPEC §2.8</span>
+        same circuit clears the equivalent batch trade on Bitcoin. One qualification: the op is enabled in the
+        deployed guest, but swaps still settle as <code>OP_SWAP_ROUTE</code> or <code>OP_SWAP</code> until a
+        blind-batch coordinator and pricing for its larger proving cost are wired into the relay (SPEC §5.6).
+        <span class="src">whitepaper §6 · README “Ceremonies” · SPEC §2.8 · SPEC §5.6</span>
       </div>
     </details>
 
@@ -885,8 +888,9 @@ OP_ENDIF</pre>
           <li><b>The sp1-helios sync committee</b>, for the Ethereum → Bitcoin direction.</li>
           <li><b>For the swap circuit only</b>, one honest ceremony contributor.</li>
           <li><b>Price feeds:</b> BTC/USD for cUSD, BTC-per-wstETH for the cBTC escrow.</li>
-          <li><b>An ops multisig</b> (2-of-5, one-hour delay) for periphery governance within on-chain bounds —
-            <code>CollateralEngine</code>, <code>FarmManager</code> and <code>TacVault</code>.
+          <li><b>An ops multisig</b> (2-of-5; two signatures wait one hour, all five execute immediately) for
+            periphery governance within on-chain bounds — <code>CollateralEngine</code>, <code>FarmManager</code>,
+            <code>TacVault</code>, <code>TacAirdrop</code>'s pause-and-sweep guardian and the protocol reserve.
             It cannot touch escrow, freeze an exit or redirect a payout.</li>
           <li><b>A watchtower</b> with a capped, dedicated key — only for walk-away bids on Bitcoin.</li>
         </ul>
@@ -953,8 +957,8 @@ OP_ENDIF</pre>
       </div>
     </div>
 
-    <h3 style="margin-top:34px">Mainnet contracts, Ethereum (chain id 1)</h3>
-    <p class="small" style="margin-bottom:14px">Live since 2026-09-18, deploy block 25998736. The core is immutable: no proxy, no upgrade path, no pause switch. The periphery contracts in this table are governed by the ops multisig (SPEC §7.2).</p>
+    <h3 style="margin-top:34px">Core mainnet contracts (selection), Ethereum (chain id 1)</h3>
+    <p class="small" style="margin-bottom:14px">Live since 2026-09-18, deploy block 25998736. The core is immutable: no proxy, no upgrade path, no pause switch. Of the contracts in this table, only <code>CollateralEngine</code> is governed by the ops multisig (SPEC §7.2); every other entry is immutable. See <a href="https://github.com/z0r0z/tacit/blob/HEAD/docs/DEPLOYMENTS.md" target="_blank" rel="noopener">DEPLOYMENTS.md</a> for the full manifest.</p>
     <div class="tbl-wrap addrtable">
       <table>
         <thead><tr><th>Contract</th><th>Address</th></tr></thead>
