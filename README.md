@@ -54,7 +54,7 @@ same applies to the cBTC escrow description.
 - A single page and a single scroll: the bounty asks for one page, so there
   is no multi-page navigation.
 - Two anchors carry the whole page — one object (the Pedersen commitment) and
-  one count (four ledgers) — so a first-time reader always knows where they
+  one count (three layers, plus the separate rollup) — so a first-time reader always knows where they
   are.
 - Dark theme with a gold accent; all CSS and JS inline; the only images are
   the Open Graph card (`og.png`, rendered from the editable `og.svg` so the
@@ -79,7 +79,7 @@ the canonical URL and an absolute `og:image` for the live address above.
 > SPEC, README, DEPLOYMENTS and TACIT-BLOCKS — over the marketing site, and
 > disagreements between the sources are shown with footnotes rather than
 > hidden. Design: one self-contained page, nine sections, anchored on the
-> Pedersen commitment and the four-ledger model, with the mainnet deployment
+> Pedersen commitment and the three-layer model, with the mainnet deployment
 > addresses linked to Etherscan.
 
 ## License
