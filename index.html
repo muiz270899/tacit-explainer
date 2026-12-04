@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Tacit in plain sight — one page, four ledgers, one mental model</title>
+<title>Tacit in plain sight — one page, three layers, one mental model</title>
 <meta name="description" content="A one-page explainer of Tacit: confidential assets on Bitcoin in Taproot envelopes, an immutable confidential pool on Ethereum, SP1 zero-knowledge reflection between them, and the Tacit chain zk-rollup for private TAC. What is hidden, what stays public, and where the trust actually sits." />
 <link rel="canonical" href="https://muiz270899.github.io/tacit-explainer/" />
 
 <!-- Open Graph / social -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Tacit in plain sight" />
-<meta property="og:title" content="Tacit in plain sight — one page, four ledgers, one mental model" />
+<meta property="og:title" content="Tacit in plain sight — one page, three layers, one mental model" />
 <meta property="og:description" content="Confidential amounts on Bitcoin. Private DeFi on Ethereum. No bridge signer, no federation, no custodian. A one-page explainer built for poidh bounty #1578." />
 <meta property="og:image" content="https://muiz270899.github.io/tacit-explainer/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Tacit in plain sight — poidh bounty #1578" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Tacit in plain sight — one page, four ledgers" />
+<meta name="twitter:title" content="Tacit in plain sight — one page, three layers" />
 <meta name="twitter:description" content="Confidential assets on Bitcoin, a private pool on Ethereum, and a bridge made of proofs. poidh bounty #1578." />
 <meta name="twitter:image" content="https://muiz270899.github.io/tacit-explainer/og.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Cpath d='M8 11h16M16 11v12' stroke='%23e9b44c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -288,11 +288,11 @@
 <!-- ======================= 01 MENTAL MODEL ======================= -->
 <section id="model">
   <div class="wrap">
-    <div class="shead"><span class="num">01</span><h2>The mental model: four ledgers, one note</h2></div>
+    <div class="shead"><span class="num">01</span><h2>The mental model: three layers, one note</h2></div>
     <p class="sub">
       Most “Bitcoin DeFi” is one chain plus a bridge. Tacit is deliberately the other shape: <b>two full ledgers
-      that each derive their own state</b>, plus a zero-knowledge layer that reconciles them — and a fourth,
-      narrower ledger for private payments in TAC.
+      that each derive their own state</b>, plus a zero-knowledge layer that reconciles them — and, standing apart
+      from the three layers, a separate rollup for private payments in TAC.
     </p>
 
     <div class="model">
@@ -325,24 +325,24 @@
 
       <div class="cards4">
         <div class="mc btc">
-          <div class="tag">ledger 01 · Bitcoin</div>
+          <div class="tag">layer 01 · Bitcoin</div>
           <div class="t">Envelope ledger</div>
           <div class="d">Ops ride in Taproot witnesses. Any indexer reading the same chain reaches the same state. No quorum, no vote, no leader.</div>
         </div>
         <div class="mc gold">
-          <div class="tag">ledger 02 · Ethereum</div>
+          <div class="tag">layer 02 · Ethereum</div>
           <div class="t">Note tree</div>
-          <div class="d">An ownerless, pauseless pool holding Merkle roots of notes, nullifiers, escrow and reflected Bitcoin state.</div>
+          <div class="d">An ownerless, pauseless pool holding the note tree, spent sets for nullifiers, escrow and reflected Bitcoin state.</div>
         </div>
         <div class="mc mint">
-          <div class="tag">ledger 03 · proofs</div>
+          <div class="tag">layer 03 · reflection</div>
           <div class="t">Reflection</div>
           <div class="d">Two SP1 guests prove each chain's state to the other. Value and calls cross; nobody signs.</div>
         </div>
         <div class="mc blue">
-          <div class="tag">ledger 04 · rollup</div>
+          <div class="tag">separate · rollup</div>
           <div class="t">Tacit chain</div>
-          <div class="d">A zk-rollup settled on Ethereum for private TAC payments. One Groth16 proof per block.</div>
+          <div class="d">A zk-rollup settled on Ethereum for private TAC payments. One SP1 block proof per block, verified on Ethereum as a Groth16 proof.</div>
         </div>
       </div>
     </div>
@@ -375,7 +375,7 @@
       Condensed from the whitepaper's table in §1. Tacit's own answer is the five-part stack described below;
       the paper is explicit that one property — custody of the BTC behind cBTC — <i>cannot yet be enforced by
       Bitcoin</i> and is secured economically instead. That gap is stated, not hidden. See
-      <a href="#limits">§07 Limits</a>.
+      <a href="#limits">§08 Limits</a>.
     </p>
   </div>
 </section>
@@ -418,7 +418,7 @@
         <!-- BITCOIN -->
         <rect x="16" y="58" width="312" height="352" rx="12" fill="#0e1013" stroke="#3a2f24"/>
         <rect x="16" y="58" width="312" height="34" rx="12" fill="#171310"/>
-        <text class="pnum" x="32" y="79">LEDGER 01</text>
+        <text class="pnum" x="32" y="79">LAYER 01</text>
         <text class="ptitle" x="118" y="81">Bitcoin L1</text>
         <text class="ptag" x="32" y="112">TAPROOT ENVELOPES · INDEXER STATE</text>
 
@@ -458,7 +458,7 @@
         <!-- ETHEREUM -->
         <rect x="712" y="58" width="312" height="352" rx="12" fill="#0e1013" stroke="#33303f"/>
         <rect x="712" y="58" width="312" height="34" rx="12" fill="#141319"/>
-        <text class="pnum" x="728" y="79">LEDGER 02</text>
+        <text class="pnum" x="728" y="79">LAYER 02</text>
         <text class="ptitle" x="814" y="81">Ethereum L1</text>
         <text class="ptag" x="728" y="112">CONFIDENTIAL POOL · IMMUTABLE</text>
 
@@ -482,7 +482,7 @@
         <!-- TACIT CHAIN -->
         <path d="M868 410 C868 452 800 456 760 470" fill="none" stroke="#8aa0ff" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ahb)"/>
         <rect x="300" y="452" width="456" height="98" rx="12" fill="#0e1013" stroke="#2a2f45"/>
-        <text class="pnum" x="318" y="474">LEDGER 04</text>
+        <text class="pnum" x="318" y="474">THE ROLLUP</text>
         <text class="ptitle" x="406" y="476">Tacit chain</text>
         <text class="ptag" x="318" y="494" fill="#8aa0ff">ZK-ROLLUP FOR PRIVATE TAC · SETTLED ON ETHEREUM</text>
         <text class="row" x="318" y="514" font-size="10.5">spend proved on payer's device (Halo2) → one SP1 block proof</text>
@@ -500,8 +500,8 @@
     </div>
     <p class="note">
       Diagram built from the whitepaper (§2–§6), the SPEC (§1 layer overview, §3.1 envelope) and the README's
-      “How it is built” block. The four-ledger framing is the README's: three SP1 programs (settle, Bitcoin
-      reflection, Ethereum reflection) plus the rollup's block program.
+      “How it is built” block. The framing is the sources': three layers — two ledgers and the reflection
+      layer between them — with the rollup, a fourth SP1 program, drawn apart as the separate chain it is.
     </p>
   </div>
 </section>
@@ -637,7 +637,7 @@ OP_ENDIF</pre>
       </div>
       <div class="body">
         <p>
-          A separate ledger, settled on Ethereum, for one job: private TAC payments. Each spend is proved
+          A separate rollup, settled on Ethereum, for one job: private TAC payments. Each spend is proved
           <b>on the payer's device</b> (Halo2), and a block program checks a whole block of those proofs in one
           SP1 run. <code>TacitBlocks</code> verifies each block's Groth16 proof under an immutable key, holds the
           chain's TAC, and publishes the block's data on Ethereum; <code>TacitSeats</code> decides whose turn it
@@ -646,7 +646,7 @@ OP_ENDIF</pre>
         <p>
           On mainnet a seat is <b>1,000 TAC</b> locked, a slot is 50 Ethereum blocks, a leader may be displaced
           after a <b>10-minute</b> window, and a forced queue on Ethereum takes any spend no leader takes within
-          about an hour. Notes count shares of the chain's pool, and fees that stay in it raise every share's
+          70 minutes (the one-hour FORCE_DELAY plus the 10-minute WINDOW). Notes count shares of the chain's pool, and fees that stay in it raise every share's
           worth.
         </p>
         <p class="src">Sources: <a href="https://github.com/z0r0z/tacit/blob/HEAD/docs/TACIT-BLOCKS.md" target="_blank" rel="noopener">TACIT-BLOCKS.md</a> · <a href="https://github.com/z0r0z/tacit#readme" target="_blank" rel="noopener">README</a> · <a href="https://tacit.finance/tac/" target="_blank" rel="noopener">tacit.finance/tac</a></p>
@@ -677,7 +677,7 @@ OP_ENDIF</pre>
 
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Ledger</th><th class="hid">Hidden</th><th class="pub">Public</th></tr></thead>
+        <thead><tr><th>Layer</th><th class="hid">Hidden</th><th class="pub">Public</th></tr></thead>
         <tbody>
           <tr>
             <td class="k">Bitcoin</td>
@@ -735,7 +735,7 @@ OP_ENDIF</pre>
   <div class="wrap">
     <div class="shead"><span class="num">06</span><h2>Four assets, one address</h2></div>
     <p class="sub">
-      A single <code>tacit1</code> identity spans both chains: the same key signs on Bitcoin and holds notes in
+      A single identity spans both chains: the same key signs on Bitcoin and holds notes in
       the pool. There is no backup file to lose and no server to ask — <b>every balance and position rebuilds
       from your key and public chain data</b>.
     </p>
@@ -779,14 +779,13 @@ OP_ENDIF</pre>
 
       <div class="asset">
         <div class="sym" style="color:var(--blue)">tETH</div>
-        <div class="one">ETH that earns privately, in and out 1:1 on either chain. Inside the pool it is a note
+        <div class="one">Native ETH under its Bitcoin-side name — the same note is cETH when wrapped from Ethereum — in and out 1:1. Inside the pool it is a note
           like any other asset, spendable without touching ETH for gas.</div>
         <dl>
           <dt>peg</dt><dd>1 : 1 ETH</dd>
-          <dt>chains</dt><dd>2</dd>
           <dt>unit</dt><dd>1e10 scale</dd>
         </dl>
-        <div class="addr"><a href="https://github.com/z0r0z/tacit/blob/HEAD/docs/DEPLOYMENTS.md" target="_blank" rel="noopener">link id 0x3cba71e1…3, scale 1e10</a></div>
+        <div class="addr"><a href="https://github.com/z0r0z/tacit/blob/HEAD/docs/DEPLOYMENTS.md" target="_blank" rel="noopener">link id 0x3cba71e1…03126f34, scale 1e10</a></div>
       </div>
     </div>
     <p class="note">
@@ -886,8 +885,8 @@ OP_ENDIF</pre>
           <li><b>The sp1-helios sync committee</b>, for the Ethereum → Bitcoin direction.</li>
           <li><b>For the swap circuit only</b>, one honest ceremony contributor.</li>
           <li><b>Price feeds:</b> BTC/USD for cUSD, BTC-per-wstETH for the cBTC escrow.</li>
-          <li><b>An ops multisig</b> (2-of-4, one-hour delay) for periphery governance within on-chain bounds;
-            the README describes a 2-of-5 multisig for <code>CollateralEngine</code> and <code>FarmManager</code>.
+          <li><b>An ops multisig</b> (2-of-5, one-hour delay) for periphery governance within on-chain bounds —
+            <code>CollateralEngine</code>, <code>FarmManager</code> and <code>TacVault</code>.
             It cannot touch escrow, freeze an exit or redirect a payout.</li>
           <li><b>A watchtower</b> with a capped, dedicated key — only for walk-away bids on Bitcoin.</li>
         </ul>
@@ -920,7 +919,7 @@ OP_ENDIF</pre>
       </p>
     </div>
     <p class="note">
-      Two details worth flagging rather than smoothing over: the whitepaper and README differ on the multisig
+      Two details worth flagging rather than smoothing over: the whitepaper differs from the SPEC and the README on the multisig
       threshold (2-of-4 vs 2-of-5) — both describe the same role — and the whitepaper's cBTC escrow ratio is
       given as “at least 1.5×”, i.e. a floor set by the engine, not a constant. Both are quoted as written.
     </p>
@@ -955,7 +954,7 @@ OP_ENDIF</pre>
     </div>
 
     <h3 style="margin-top:34px">Mainnet contracts, Ethereum (chain id 1)</h3>
-    <p class="small" style="margin-bottom:14px">Live since 2026-09-18, deploy block 25998736. Immutable: no proxy, no upgrade path, no pause switch.</p>
+    <p class="small" style="margin-bottom:14px">Live since 2026-09-18, deploy block 25998736. The core is immutable: no proxy, no upgrade path, no pause switch. The periphery contracts in this table are governed by the ops multisig (SPEC §7.2).</p>
     <div class="tbl-wrap addrtable">
       <table>
         <thead><tr><th>Contract</th><th>Address</th></tr></thead>
