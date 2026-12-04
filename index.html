@@ -467,8 +467,8 @@
         <text class="row" x="740" y="166" font-size="9.5">spent set hides in owned notes</text>
 
         <rect x="728" y="188" width="280" height="52" rx="8" fill="#141312" stroke="#2a231c"/>
-        <text class="row" x="740" y="208" fill="#e9b44c">settle(publicValues, proof, memos) · ≤256 ops</text>
-        <text class="row" x="740" y="228" font-size="9.5">SP1 verifier key immutable</text>
+        <text class="row" x="740" y="208" fill="#e9b44c">settle(publicValues, proof, memos)</text>
+        <text class="row" x="740" y="228" font-size="9.5">immutable SP1 verifier · ≤256 ops</text>
 
         <rect x="728" y="250" width="280" height="52" rx="8" fill="#141319" stroke="#2c2a38"/>
         <text class="row" x="740" y="270" fill="#8aa0ff">AMM · cUSD CDP · farms · stealth</text>
@@ -890,8 +890,11 @@ OP_ENDIF</pre>
           <li><b>Price feeds:</b> BTC/USD for cUSD, BTC-per-wstETH for the cBTC escrow.</li>
           <li><b>An ops multisig</b> (2-of-5; two signatures wait one hour, all five execute immediately) for
             periphery governance within on-chain bounds — <code>CollateralEngine</code>, <code>FarmManager</code>,
-            <code>TacVault</code>, <code>TacAirdrop</code>'s pause-and-sweep guardian and the protocol reserve.
-            It cannot touch escrow, freeze an exit or redirect a payout.</li>
+            <code>TacVault</code>, <code>TacAirdrop</code>'s guardian — which can pause claims and sweep the
+            distributor's TAC at any time, its queued call visible on-chain and waiting at least an hour on the
+            two-signature path (docs/AIRDROP.md) — and the protocol reserve. It cannot move a user's note or
+            redirect a payout; <code>CollateralEngine</code>'s reach into cBTC escrow is bounded by on-chain caps
+            and by notice before borrower-adverse changes.</li>
           <li><b>A watchtower</b> with a capped, dedicated key — only for walk-away bids on Bitcoin.</li>
         </ul>
       </div>
@@ -914,7 +917,8 @@ OP_ENDIF</pre>
       <div class="h">The one gap Bitcoin cannot close yet</div>
       <p>
         <b>cBTC custody is economic, not enforced.</b> Bitcoin cannot currently restrict where an output may be
-        spent, so a cBTC lock is protected by an escrow of wstETH worth at least 1.5× the lock — spending a lock
+        spent, so a cBTC lock is protected by an escrow of wstETH worth the engine's escrow ratio (1.5× today, governed
+        between 1× and 10×) — spending a lock
         without a redeem shows up in reflection and anyone can slash that escrow. Once covenants land (CTV,
         <code>OP_CAT</code>, <code>OP_CHECKSIGFROMSTACK</code>, <code>OP_VAULT</code> or equivalent), V1 hands off
         to a V2 where locks become trustless, one lock at a time. Other stated limits: <b>reflection halts rather
@@ -924,8 +928,9 @@ OP_ENDIF</pre>
     </div>
     <p class="note">
       Two details worth flagging rather than smoothing over: the whitepaper differs from the SPEC and the README on the multisig
-      threshold (2-of-4 vs 2-of-5) — both describe the same role — and the whitepaper's cBTC escrow ratio is
-      given as “at least 1.5×”, i.e. a floor set by the engine, not a constant. Both are quoted as written.
+      threshold (2-of-4 vs 2-of-5) — both describe the same role — and the whitepaper gives the cBTC escrow ratio
+      as “at least 1.5×” where the SPEC makes it a governed ratio (1.5× today, settable between 1× and 10×).
+      Where the sources differ, this page follows the SPEC, which is normative.
     </p>
   </div>
 </section>
